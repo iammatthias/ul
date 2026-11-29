@@ -16,13 +16,17 @@ node ul.mjs site --browser none      # just serve; Ctrl-C to stop
 
 Needs Node 24 or later (JSPI). The first run downloads the Alpine image (4 MiB) into `~/.cache/unkernel`. Alpine's busybox has no httpd, so each boot installs `busybox-extras` (about 2 s over the host's network). `npm run fetch-apks` saves it to `apks/`, and then `--apks apks --no-net` installs it with no network at all.
 
-## Examples
+## Sites
 
-| Directory | Site |
+Each one is served by `ul` from its own guest.
+
+| Site | Code |
 | --- | --- |
-| `site/` | [ulstack.com](https://ulstack.com) |
-| `examples/hello/` | [hello.ulstack.com](https://hello.ulstack.com) |
-| `examples/pomodoro/` | [pomodoro.ulstack.com](https://pomodoro.ulstack.com) |
+| [ulstack.com](https://ulstack.com) | [`site/`](https://github.com/iammatthias/ul/tree/main/site) |
+| [hello.ulstack.com](https://hello.ulstack.com) | [`examples/hello/`](https://github.com/iammatthias/ul/tree/main/examples/hello) |
+| [pomodoro.ulstack.com](https://pomodoro.ulstack.com) | [`examples/pomodoro/`](https://github.com/iammatthias/ul/tree/main/examples/pomodoro) |
+
+The stack itself is [`ul.mjs`](https://github.com/iammatthias/ul/blob/main/ul.mjs), with [`Dockerfile`](https://github.com/iammatthias/ul/blob/main/Dockerfile) and [`compose.yaml`](https://github.com/iammatthias/ul/blob/main/compose.yaml) for serving.
 
 ## Serving it
 
