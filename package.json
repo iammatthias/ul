@@ -1,0 +1,10 @@
+{
+  "name": "ul-stack",
+  "private": true,
+  "type": "module",
+  "description": "The UL stack: Unkernel + Localhost. Your app's server runs on Linux compiled to WebAssembly; its UI is a kiosk browser.",
+  "engines": { "node": ">=24" },
+  "bin": { "ul": "./ul.mjs" },
+  "scripts": { "start": "node ul.mjs" },
+  "dependencies": { "unkernel": "0.2.0-261127-3b71fa5" }
+}
