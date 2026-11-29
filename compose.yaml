@@ -1,0 +1,22 @@
+# ulstack.com, hello.ulstack.com and pomodoro.ulstack.com: one unkernel guest
+# each, published on the host's loopback for a reverse proxy or tunnel.
+name: ulstack
+x-ul: &ul
+  build: .
+  image: ulstack:latest
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+services:
+  site:
+    <<: *ul
+    command: ["site"]
+    ports: ["127.0.0.1:8101:8080"]
+  hello:
+    <<: *ul
+    command: ["examples/hello"]
+    ports: ["127.0.0.1:8102:8080"]
+  pomodoro:
+    <<: *ul
+    command: ["examples/pomodoro"]
+    ports: ["127.0.0.1:8103:8080"]

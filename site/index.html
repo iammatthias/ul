@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UL stack: unkernel + localhost</title>
+<meta name="description" content="Unkernel + localhost. Bring your own HTTP server.">
+<style>
+	html, body { margin: 0; background: #000; color: #e8e8e8; }
+	body { font: 16px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+	main { max-width: 620px; margin: 0 auto; padding: 14vh 24px 10vh; }
+	h1 { font-size: clamp(44px, 11vw, 88px); line-height: 0.95; margin: 0; letter-spacing: -0.04em; }
+	.tag { margin: 18px 0 40px; font-size: 18px; }
+	.dim { color: #8a8a8a; }
+	pre { background: #0e0e0e; border: 1px solid #222; border-radius: 10px; padding: 14px 16px; overflow-x: auto; margin: 24px 0; }
+	a { color: #e8e8e8; text-decoration-color: #555; text-underline-offset: 3px; }
+	a:hover { text-decoration-color: currentColor; }
+	ul { list-style: none; padding: 0; margin: 24px 0; }
+	li { margin: 6px 0; }
+	li::before { content: "→ "; color: #555; }
+	footer { margin-top: 56px; font-size: 13px; }
+</style>
+<main>
+	<h1>UL stack</h1>
+	<p class="tag">unkernel + localhost. <span class="dim">Bring your own HTTP server.</span></p>
+	<p>Your server runs on Linux, compiled to WebAssembly, inside Node. Your UI is a browser in kiosk mode pointed at localhost. That's the stack.</p>
+	<pre>git clone https://github.com/iammatthias/ul
+cd ul &amp;&amp; npm install
+node ul.mjs examples/pomodoro</pre>
+	<ul>
+		<li><a href="https://hello.ulstack.com/">hello.ulstack.com</a> <span class="dim">examples/hello</span></li>
+		<li><a href="https://pomodoro.ulstack.com/">pomodoro.ulstack.com</a> <span class="dim">examples/pomodoro</span></li>
+		<li><a href="https://github.com/iammatthias/ul">github.com/iammatthias/ul</a> <span class="dim">source</span></li>
+		<li><a href="https://github.com/pithings/unkernel">unkernel</a> <span class="dim">Linux in WebAssembly</span></li>
+	</ul>
+	<footer class="dim">This page is served by busybox httpd in an Alpine guest on unkernel, in Node, in a container, behind a tunnel. Every one of these sites is.</footer>
+</main>
+</html>
